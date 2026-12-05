@@ -32,7 +32,6 @@
             background: linear-gradient(135deg, var(--primary-gradient-start) 0%, var(--primary-gradient-end) 100%);
             background-attachment: fixed;
             min-height: 100vh;
-            margin: 0;
             direction: rtl;
             color: var(--text-color);
             line-height: 1.6;
@@ -40,7 +39,7 @@
             position: relative;
         }
         .background-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            position: fixed; inset: 0;
             background: var(--background-overlay); pointer-events: none; z-index: 1;
         }
         .container {
@@ -66,7 +65,7 @@
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
         .tagline { font-size: 1.25rem; font-weight: 600; color: #A12568; margin-bottom: 10px; }
-        .subtitle { font-size: 1.1rem; color: #4A5568; max-width: 540px; margin: 0 auto 30px; line-height: 1.7; font-weight: 400; }
+        .subtitle { font-size: 1.1rem; color: #4A5568; max-width: 540px; margin: 0 auto 30px; line-height: 1.7; }
         h2 {
             font-size: 1.6rem; margin: 5px 0 15px; color: var(--primary-gradient-start);
             font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px;
@@ -80,6 +79,7 @@
             letter-spacing: 0.3px; text-decoration: none;
         }
         .button:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 22px rgba(0,0,0,0.25); filter: brightness(1.08); }
+        .button:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
         .button:active { transform: translateY(-1px) scale(0.99); }
         .button i { font-size: 1.1rem; transition: transform 0.3s ease; }
         .button:hover i { transform: scale(1.2) rotate(-5deg); }
@@ -116,62 +116,62 @@
     </style>
 </head>
 <body>
-    <div class="background-overlay"></div>
-    <div class="container">
+    <div class="background-overlay" aria-hidden="true"></div>
+    <main class="container">
         <h1>📖 לומדת עברית</h1>
         <div class="tagline">✨ ברוכים הבאים לאתר הלמידה שלנו! 🎉 ✨</div>
         <p class="subtitle">בחרו כיתה ולחצו להתחיל ללמוד ולשחק בעברית בצורה הכי מהנה שיש!</p>
 
-        <!-- גן חובה -->
-        <div class="grade-section">
-            <h2><i class="fas fa-shapes"></i> גן חובה</h2>
+        <section class="grade-section" aria-labelledby="gan-title">
+            <h2 id="gan-title"><i class="fas fa-shapes" aria-hidden="true"></i> גן חובה</h2>
             <p class="grade-description">אותיות ראשונות, צלילים ולמידה בסיסית</p>
-            <button class="button purple" onclick="openLinkWithConfetti('GanHova/Learn Letters.html')"><i class="fas fa-font"></i> לימוד אותיות א-ב</button>
-            <button class="button blue" onclick="openLinkWithConfetti('GanHova/letter_a.html')"><i class="fas fa-font"></i> אות א'</button>
-            <button class="button teal" onclick="openLinkWithConfetti('GanHova/try.html')"><i class="fas fa-bullseye"></i> באיזו אות מתחילה המילה?</button>
-            <button class="button radiant" onclick="openLinkWithConfetti('GanHova/גן חובת מתקדם.html')"><i class="fas fa-star"></i> משחק האלף-בית המתקדם</button>
-        </div>
+            <a class="button purple" href="GanHova/Learn%20Letters.html" target="_blank" rel="noopener"><i class="fas fa-font" aria-hidden="true"></i> לימוד אותיות א-ב</a>
+            <a class="button blue" href="GanHova/letter_a.html" target="_blank" rel="noopener"><i class="fas fa-font" aria-hidden="true"></i> אות א'</a>
+            <a class="button teal" href="GanHova/try.html" target="_blank" rel="noopener"><i class="fas fa-bullseye" aria-hidden="true"></i> באיזו אות מתחילה המילה?</a>
+            <a class="button radiant" href="GanHova/%D7%92%D7%9F%20%D7%97%D7%95%D7%91%D7%94%20%D7%9E%D7%AA%D7%A7%D7%93%D7%9D.html" target="_blank" rel="noopener"><i class="fas fa-star" aria-hidden="true"></i> משחק האלף-בית המתקדם</a>
+        </section>
 
-        <!-- כיתה א -->
-        <div class="grade-section">
-            <h2><i class="fas fa-book-open"></i> כיתה א'</h2>
+        <section class="grade-section" aria-labelledby="class-a-title">
+            <h2 id="class-a-title"><i class="fas fa-book-open" aria-hidden="true"></i> כיתה א'</h2>
             <p class="grade-description">קריאה, כתיבה ומשחקים ראשונים</p>
-            <button class="button coral" onclick="openLinkWithConfetti('Class-a/קריאת%20מילים.html')"><i class="fas fa-book-reader"></i> משחק קריאת מילים</button>
-            <button class="button pink" onclick="openLinkWithConfetti('Class-a/הרכבת%20מילים.html')"><i class="fas fa-puzzle-piece"></i> הרכבת מילים</button>
-            <button class="button radiant" onclick="openLinkWithConfetti('Class-a/ניקוד.html')"><i class="fas fa-music"></i> משחק ניקוד</button>
-            <button class="button indigo" onclick="openLinkWithConfetti('Class-a/קריאת%20משפטים%20התחלה.html')"><i class="fas fa-book-open"></i> קריאת משפטים — מתחילים</button>
-        </div>
+            <a class="button coral" href="Class-a/%D7%A7%D7%A8%D7%99%D7%90%D7%AA%20%D7%9E%D7%99%D7%9C%D7%99%D7%9D.html" target="_blank" rel="noopener"><i class="fas fa-book-reader" aria-hidden="true"></i> משחק קריאת מילים</a>
+            <a class="button pink" href="Class-a/%D7%94%D7%A8%D7%9B%D7%91%D7%AA%20%D7%9E%D7%99%D7%9C%D7%99%D7%9D.html" target="_blank" rel="noopener"><i class="fas fa-puzzle-piece" aria-hidden="true"></i> הרכבת מילים</a>
+            <a class="button radiant" href="Class-a/%D7%A0%D7%99%D7%A7%D7%95%D7%93.html" target="_blank" rel="noopener"><i class="fas fa-music" aria-hidden="true"></i> משחק ניקוד</a>
+            <a class="button indigo" href="Class-a/%D7%A7%D7%A8%D7%99%D7%90%D7%AA%20%D7%9E%D7%A9%D7%A4%D7%98%D7%99%D7%9D%20%D7%94%D7%AA%D7%97%D7%9C%D7%94.html" target="_blank" rel="noopener"><i class="fas fa-book-open" aria-hidden="true"></i> קריאת משפטים — מתחילים</a>
+        </section>
 
-        <!-- כיתה ב -->
-        <div class="grade-section">
-            <h2><i class="fas fa-graduation-cap"></i> כיתה ב'</h2>
+        <section class="grade-section" aria-labelledby="class-b-title">
+            <h2 id="class-b-title"><i class="fas fa-graduation-cap" aria-hidden="true"></i> כיתה ב'</h2>
             <p class="grade-description">קריאה מתקדמת והעשרת השפה</p>
             <div class="coming-soon-banner">🚧 תוכן בפיתוח — בקרוב!</div>
-        </div>
+        </section>
 
-        <!-- כיתה ג -->
-        <div class="grade-section">
-            <h2><i class="fas fa-folder-open"></i> כיתה ג'</h2>
+        <section class="grade-section" aria-labelledby="class-c-title">
+            <h2 id="class-c-title"><i class="fas fa-folder-open" aria-hidden="true"></i> כיתה ג'</h2>
             <p class="grade-description">קבצים, דפי עבודה וחומרי לימוד</p>
-            <button class="button emerald" onclick="openLinkWithConfetti('Class-C/index.html')"><i class="fas fa-file-alt"></i> קבצים ומשאבים — כיתה ג'</button>
-        </div>
+            <a class="button emerald" href="Class-C/index.html" target="_blank" rel="noopener"><i class="fas fa-file-alt" aria-hidden="true"></i> קבצים ומשאבים — כיתה ג'</a>
+        </section>
 
         <div class="info-text">💡 טיפ מהמורה: למידה דרך משחק עוזרת לזכור וללמוד בצורה הטובה ביותר!</div>
         <footer>
             <p>💖 לומדת עברית - נבנה באהבה למען הילדים 💖</p>
             <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 5px;">© כל התכנים חינמיים ומותאמים לילדים</p>
         </footer>
-    </div>
+    </main>
     <script>
-        function openLinkWithConfetti(url) {
-            confetti({
-                particleCount: 150,
-                spread: 80,
-                origin: { y: 0.6 },
-                colors: ['#FEC260', '#A12568', '#2A0944', '#8E44AD']
+        // Let the browser follow the real link directly. Confetti is optional and
+        // must never prevent navigation when its CDN is unavailable.
+        document.querySelectorAll('a.button').forEach((link) => {
+            link.addEventListener('click', () => {
+                if (typeof window.confetti !== 'function') return;
+                window.confetti({
+                    particleCount: 150,
+                    spread: 80,
+                    origin: { y: 0.6 },
+                    colors: ['#FEC260', '#A12568', '#2A0944', '#8E44AD']
+                });
             });
-            setTimeout(() => { window.open(url, '_blank'); }, 450);
-        }
+        });
     </script>
 </body>
 </html>
