@@ -237,6 +237,24 @@
     .card{ padding:18px 14px; }
     .hero-badge{ width:96px; height:96px; font-size:46px; }
   }
+
+/* Professional Google-style UI */
+body{background:#fff;color:#202124;font-family:Arial,"Noto Sans Hebrew",sans-serif}
+.google-top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #e3e8f0;padding:14px 20px;display:flex;align-items:center;gap:18px}
+.google-top a{color:#5f6368;text-decoration:none;font-weight:700}.google-top .brand{color:#1a73e8;font-size:20px;font-weight:900}.google-top nav{margin-right:auto;display:flex;gap:16px}
+.stage{max-width:820px;padding-top:28px}
+.card{background:#fff;border:1px solid #e1e6ef;border-radius:28px;box-shadow:0 8px 28px rgba(60,64,67,.12)}
+.btn{border:0;border-radius:999px;background:#1a73e8;color:#fff;box-shadow:0 4px 14px rgba(26,115,232,.28)}
+.btn.primary{background:#188038}
+.opt-btn{background:#fff;border:1px solid #dadce0;border-radius:18px;box-shadow:0 3px 12px rgba(60,64,67,.08)}
+.opt-btn:hover:not(:disabled){border-color:#1a73e8;background:#f8fafd}
+.opt-btn .opt-label{background:#1a73e8}
+.progress-bar{border:0;background:#e8eaed}.progress-fill{background:#188038}
+.cat-picker{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:640px}
+.cat-chip{border:1px solid #dadce0;background:#fff;color:#3c4043;border-radius:999px;padding:11px 17px;font:inherit;font-weight:800;cursor:pointer}
+.cat-chip.on{background:#e8f0fe;color:#174ea6;border-color:#1a73e8;box-shadow:inset 0 0 0 1px #1a73e8}
+.score-strip{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.score-pill{background:#f8fafd;border:1px solid #e1e6ef;border-radius:999px;padding:8px 14px;font-weight:800}
 </style>
 </head>
 <body>
@@ -255,7 +273,7 @@
     <div class="hero-badge">🕵️‍♀️</div>
     <h1 class="title">ברוכים הבאים לבלשי הכתיב!</h1>
     <p class="subtitle">בכל תיק (משפט) חסרה מילה. תפקידכם הוא לבחור מהרשימה למטה את המילה עם הכתיב הנכון ולפתור את התעלומה!</p>
-    <div class="card rules-card">
+    <div><b>בחרו נושא לתרגול:</b><div class="cat-picker" id="cat-picker"></div></div><div class="card rules-card">
       <div class="rule-row"><span class="rule-icon">📝</span><span>בכל משפט בוחרים את המילה הכתובה נכון מבין שלוש אפשרויות.</span></div>
       <div class="rule-row"><span class="rule-icon">🎉</span><span>תשובה נכונה = קונפיטי חוגג ועידוד!</span></div>
       <div class="rule-row"><span class="rule-icon">❤️</span><span>יש לכם 5 לבבות לכל המשחק. כל טעות מורידה לב אחד - ואפשר לנסות שוב מיד.</span></div>
@@ -352,6 +370,8 @@ const WRONG_MESSAGES = [
 ];
 
 let state = null;
+let selectedCat = "all";
+const CAT_RULES={chet_kaf:"שימו לב להבדל בין ח׳ לכ׳ בתוך המילה.",kaf_kuf:"שימו לב להבדל בין כ׳ לק׳.",tav_tet:"שימו לב להבדל בין ת׳ לט׳.",alef_ayin:"שימו לב להבדל בין א׳ לע׳.",sofiot:"בסוף מילה משתמשים באות סופית: ם ן ף ץ ך.",he_sof:"מילים רבות בנקבה מסתיימות בה״א."};
 
 function shuffle(arr){
   const a = arr.slice();
@@ -387,7 +407,7 @@ function breakHeart(index){
 }
 
 function startNewGame(){
-  const pool = shuffle(SENTENCES);
+  const pool = shuffle(selectedCat==="all" ? SENTENCES : SENTENCES.filter(q=>q.cat===selectedCat));
   const chosen = pool.slice(0, QUESTIONS_PER_GAME);
   state = {
     questions: chosen.map(q => ({...q, options: shuffle(q.options), attempts: 0, wrongPicks: []})),
@@ -582,6 +602,12 @@ function tickConfetti(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
   }
 }
+
+(function(){
+ const wrap=document.getElementById('cat-picker'); if(!wrap)return;
+ const cats=[['all','כל הנושאים'],...Object.entries(CAT_LABELS)];
+ cats.forEach(([id,label])=>{const b=document.createElement('button');b.className='cat-chip'+(id==='all'?' on':'');b.textContent=label;b.onclick=()=>{selectedCat=id;wrap.querySelectorAll('.cat-chip').forEach(x=>x.classList.toggle('on',x===b))};wrap.appendChild(b)});
+})();
 </script>
 </body>
 </html>
