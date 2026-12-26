@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://peera1.github.io/Hebrew-Learning/sitemap.xml
