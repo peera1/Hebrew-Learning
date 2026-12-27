@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוראים מילה כיתה א׳ - עדי פאר</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f8f9fa;color:#202124}.top{position:sticky;top:0;background:#fff;border-bottom:1px solid #dadce0;padding:12px;text-align:center}.top a{color:#5f6368;text-decoration:none;margin:0 10px;font-weight:bold}.top a.on{color:#1a73e8}.wrap{max-width:900px;margin:auto;padding:20px 14px 50px}h1{text-align:center;font-size:42px;margin:14px}.sub{text-align:center;color:#5f6368;font-size:19px}.card{background:#fff;border-radius:28px;padding:24px;box-shadow:0 4px 24px rgba(60,64,67,.15);margin-top:18px}.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.mode{border:2px solid #dadce0;background:#fff;border-radius:20px;padding:18px;font-size:20px;font-weight:bold;cursor:pointer}.mode.on{border-color:#1a73e8;background:#e8f0fe;color:#174ea6}.big{text-align:center;font-size:76px;font-weight:bold;margin:18px;line-height:1.25}.prompt{text-align:center;font-size:26px;font-weight:bold}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:20px}.opt{border:2px solid #dadce0;background:#fff;border-radius:22px;padding:20px;font-size:38px;font-weight:bold;cursor:pointer;min-height:96px}.opt:hover{border-color:#1a73e8}.opt.right{background:#e6f4ea;border-color:#188038}.opt.wrong{background:#fce8e6;border-color:#d93025}.btn{display:block;margin:20px auto 0;border:0;border-radius:999px;background:#1a73e8;color:#fff;padding:15px 34px;font-size:21px;font-weight:bold;cursor:pointer}.fb{text-align:center;font-size:23px;font-weight:bold;min-height:34px;margin-top:16px}.score{text-align:center;font-size:20px;font-weight:bold}.sound{display:block;margin:8px auto;border:0;border-radius:999px;background:#e8f0fe;color:#174ea6;padding:12px 26px;font-size:20px;font-weight:bold;cursor:pointer}.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:12px}.syl{border:2px solid #dadce0;border-radius:18px;background:#fff;padding:14px;font-size:42px;font-weight:bold;cursor:pointer}.syl small{display:block;font-size:16px;color:#5f6368;margin-top:6px}</style></head>
+<body><div class="top"><a class="on" href="https://peera1.github.io/Hebrew-Learning/">עברית</a><a href="https://peera1.github.io/Math-Game/">חשבון</a><a href="https://peera1.github.io/English-Game/">אנגלית</a></div>
+<div class="wrap"><h1>📖 קוראים מילה</h1><p class="sub">קוראים את המילה המנוקדת ובוחרים את התמונה הנכונה</p>
+<div class="score" id="score">⭐ 0</div>
+<div class="card"><div class="modes" id="modes" style="display:none"></div><div id="game"></div></div></div>
+<script>
+const NIKUD=[
+{name:"קמץ / פתח",sound:"אָה",letter:"בָּ",words:[["דָּג","🐟"],["יָד","✋"],["שָׁלוֹם","🕊️"],["בַּיִת","🏠"],["כַּדּוּר","⚽"],["מַיִם","💧"],["סַל","🧺"],["פַּרְפַּר","🦋"]]},
+{name:"צירה / סגול",sound:"אֵה",letter:"בֵּ",words:[["סֵפֶר","📖"],["כֶּלֶב","🐶"],["בֵּיצָה","🥚"],["שֶׁמֶשׁ","☀️"],["עֵץ","🌳"],["לֶחֶם","🍞"],["גֶּשֶׁר","🌉"],["מֶלֶךְ","👑"]]},
+{name:"חיריק",sound:"אִי",letter:"בִּי",words:[["פִּיל","🐘"],["שִׁיר","🎵"],["מִיץ","🧃"],["דִּירָה","🏢"],["גִּנָּה","🌷"],["סִירָה","⛵"],["חִידָה","❓"],["אִישׁ","👨"]]},
+{name:"חולם",sound:"אוֹ",letter:"בּוֹ",words:[["בֹּקֶר","🌅"],["רֹאשׁ","🙂"],["כּוֹבַע","🎩"],["כּוֹכָב","⭐"],["עוֹלָם","🌍"],["חֹרֶף","❄️"],["שׁוֹקוֹלָד","🍫"],["אוֹטוֹ","🚗"]]},
+{name:"שורוק / קובוץ",sound:"אוּ",letter:"בּוּ",words:[["סוּס","🐴"],["שׁוּק","🛒"],["חָתוּל","🐱"],["בֻּבָּה","🧸"],["שֻׁלְחָן","🪑"],["כַּדּוּר","⚽"],["דֻּבִּי","🐻"],["גּוּר","🐶"]]}];
+const LETTERS=["ב","מ","ש","ל","ר","ד","ת","נ"];
+const MARKS=[["קמץ","ָ"],["פתח","ַ"],["צירה","ֵ"],["סגול","ֶ"],["חיריק","ִ"],["חולם","ֹ"],["קובוץ","ֻ"]];
+let mode="read",score=0,current=null;
+const modesEl=document.getElementById('modes'),game=document.getElementById('game');
+[["learn","👂 לומדים צלילים"],["sound","🎧 איזה צליל שמעתי?"],["start","🔤 במה המילה מתחילה?"],["read","📖 קוראים מילה"]].forEach(([id,label])=>{let b=document.createElement('button');b.className='mode'+(id===mode?' on':'');b.textContent=label;b.onclick=()=>{mode=id;document.querySelectorAll('.mode').forEach(x=>x.classList.remove('on'));b.classList.add('on');next()};modesEl.appendChild(b)});
+function speak(t){try{let u=new SpeechSynthesisUtterance(t);u.lang='he-IL';u.rate=.75;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function shuffle(a){return a.sort(()=>Math.random()-.5)}
+function addScore(){score+=10;document.getElementById('score').textContent='⭐ '+score}
+function next(){if(mode==='learn')learn();else if(mode==='sound')soundQ();else if(mode==='start')startQ();else readQ()}
+function learn(){let letter=LETTERS[Math.floor(Math.random()*LETTERS.length)];
+ game.innerHTML='<p class="prompt">אותה אות, ניקוד שונה, צליל שונה. לוחצים ושומעים:</p><div class="learn">'+MARKS.map(([n,m])=>{let syl=letter+m+(n==='חיריק'?'י':n==='חולם'?'ו':'');return '<button class="syl" onclick="speak(\''+syl+'\')">'+syl+'<small>'+n+' 🔊</small></button>'}).join('')+'</div><button class="btn" onclick="next()">אות אחרת ←</button>'}
+function options(list,answer,render){return '<div class="opts">'+list.map(o=>'<button class="opt" data-v="'+o+'" onclick="choose(this,\''+answer+'\')">'+render(o)+'</button>').join('')+'</div><div class="fb" id="fb"></div>'}
+function choose(btn,answer){let ok=btn.dataset.v===answer;btn.classList.add(ok?'right':'wrong');document.getElementById('fb').textContent=ok?'🎉 נכון מאוד!':'💪 לא בדיוק, נסו שוב';if(ok){addScore();document.querySelectorAll('.opt').forEach(b=>b.disabled=true);setTimeout(next,1400)}else btn.disabled=true}
+function soundQ(){let n=NIKUD[Math.floor(Math.random()*NIKUD.length)];let opts=shuffle([n,...shuffle([...NIKUD].filter(x=>x!==n)).slice(0,3)]);
+ game.innerHTML='<p class="prompt">איזה ניקוד שמעתם?</p><button class="sound" onclick="speak(\''+n.letter+'\')">🔊 לשמוע שוב</button>'+options(opts.map(x=>x.name),n.name,o=>{let x=NIKUD.find(y=>y.name===o);return x.letter+'<br><small style="font-size:18px">'+o+'</small>'});speak(n.letter)}
+function startQ(){let n=NIKUD[Math.floor(Math.random()*NIKUD.length)];let w=n.words[Math.floor(Math.random()*n.words.length)];let opts=shuffle([n,...shuffle([...NIKUD].filter(x=>x!==n)).slice(0,3)]);
+ game.innerHTML='<p class="prompt">במה מתחילה המילה?</p><div class="big">'+w[0]+' '+w[1]+'</div><button class="sound" onclick="speak(\''+w[0]+'\')">🔊 לשמוע את המילה</button>'+options(opts.map(x=>x.name),n.name,o=>o)}
+function readQ(){let all=NIKUD.flatMap(n=>n.words);let w=all[Math.floor(Math.random()*all.length)];let opts=shuffle([w,...shuffle(all.filter(x=>x!==w)).slice(0,3)]);
+ game.innerHTML='<p class="prompt">קוראים את המילה ובוחרים תמונה</p><div class="big">'+w[0]+'</div>'+options(opts.map(x=>x[0]),w[0],o=>all.find(x=>x[0]===o)[1])}
+next();
+</script></body></html>

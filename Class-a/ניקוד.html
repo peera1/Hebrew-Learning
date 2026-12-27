@@ -30,6 +30,6 @@ function soundQ(){let n=NIKUD[Math.floor(Math.random()*NIKUD.length)];let opts=s
 function startQ(){let n=NIKUD[Math.floor(Math.random()*NIKUD.length)];let w=n.words[Math.floor(Math.random()*n.words.length)];let opts=shuffle([n,...shuffle([...NIKUD].filter(x=>x!==n)).slice(0,3)]);
  game.innerHTML='<p class="prompt">במה מתחילה המילה?</p><div class="big">'+w[0]+' '+w[1]+'</div><button class="sound" onclick="speak(\''+w[0]+'\')">🔊 לשמוע את המילה</button>'+options(opts.map(x=>x.name),n.name,o=>o)}
 function readQ(){let all=NIKUD.flatMap(n=>n.words);let w=all[Math.floor(Math.random()*all.length)];let opts=shuffle([w,...shuffle(all.filter(x=>x!==w)).slice(0,3)]);
- game.innerHTML='<p class="prompt">קוראים את המילה ובוחרים תמונה</p><div class="big">'+w[0]+'</div>'+options(opts.map(x=>x[0]),w[0],o=>all.find(x=>x[0]===o)[1])+'<button class="sound" onclick="speak(\''+w[0]+'\')">🔊 עזרה: לשמוע</button>'}
+ game.innerHTML='<p class="prompt">קוראים את המילה ובוחרים תמונה</p><div class="big">'+w[0]+'</div>'+options(opts.map(x=>x[0]),w[0],o=>all.find(x=>x[0]===o)[1])}
 next();
 </script></body></html>
