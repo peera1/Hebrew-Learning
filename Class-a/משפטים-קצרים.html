@@ -1,0 +1,28 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>משפטים קצרים - כיתה א׳</title>
+<style>body{font-family:Arial,sans-serif;background:#f8f9fa;margin:0;color:#202124}nav{background:#fff;padding:14px;text-align:center;box-shadow:0 1px 6px #ddd}nav a{margin:0 12px;color:#5f6368;text-decoration:none;font-weight:bold}main{max-width:1050px;margin:auto;padding:24px}h1{text-align:center;font-size:42px}.sub{text-align:center;color:#5f6368}.layout{display:grid;grid-template-columns:280px 1fr;gap:16px;align-items:start}.card,.side{background:#fff;border-radius:22px;padding:24px;box-shadow:0 4px 24px rgba(60,64,67,.12)}.side{position:sticky;top:14px}.hist{border:1px solid #e3e8f0;border-radius:12px;padding:9px;margin:7px 0}.ok{border-right:6px solid #188038}.bad{border-right:6px solid #d93025}.sentence{font-size:44px;font-weight:bold;text-align:center;margin:28px 0;line-height:1.5}.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.opt{font-size:64px;padding:28px 8px;border:2px solid #dadce0;background:#fff;border-radius:18px;cursor:pointer}.opt:hover{border-color:#1a73e8}.opt.good{background:#e6f4ea;border-color:#188038}.opt.wrong{background:#fce8e6;border-color:#d93025}.btn{background:#1a73e8;color:#fff;border:0;border-radius:999px;padding:14px 28px;font-size:20px;cursor:pointer;display:block;margin:20px auto}#msg{text-align:center;font-size:24px;font-weight:bold;min-height:34px}@media(max-width:800px){.layout{grid-template-columns:1fr}.side{order:2;position:static}.opts{grid-template-columns:repeat(2,1fr)}.sentence{font-size:34px}}</style>
+<nav><a href="../">עברית</a><a href="https://peera1.github.io/Math-Game/">חשבון</a><a href="https://peera1.github.io/English-Game/">אנגלית</a></nav>
+<main><h1>📖 משפטים קצרים</h1><p class="sub">קוראים את המשפט ובוחרים את התמונה הנכונה</p>
+<div class="layout"><aside class="side"><h2 style="text-align:center">📋 המשפטים שלי</h2><div id="progress" style="text-align:center;font-weight:bold"></div><div id="history"></div></aside>
+<div class="card"><div id="game"></div><div id="msg"></div></div></div></main>
+<script>
+const Q=[
+["הַיֶּלֶד אוֹכֵל תַּפּוּחַ","🍎"],["הַכֶּלֶב רָץ בַּגַּן","🐶"],["הַחָתוּל יָשֵׁן בַּבַּיִת","🐱"],["הַצִּפּוֹר עָפָה בַּשָּׁמַיִם","🐦"],["הַדָּג שׂוֹחֶה בַּמַּיִם","🐟"],["אִמָּא קוֹרֵאת סֵפֶר","📖"],["אַבָּא שׁוֹתֶה מַיִם","💧"],["הַיַּלְדָּה מְצַיֶּרֶת פֶּרַח","🌸"],["הַסּוּס רָץ מַהֵר","🐴"],["הַפַּרְפַּר עָף לַפֶּרַח","🦋"],["הַיֶּלֶד בּוֹעֵט בַּכַּדּוּר","⚽"],["הַתִּינוֹק שׁוֹתֶה חָלָב","🥛"],["הַשֶּׁמֶשׁ זוֹרַחַת בַּבֹּקֶר","☀️"],["הַגֶּשֶׁם יוֹרֵד בַּחוּץ","🌧️"],["הָאִישׁ נוֹהֵג בִּמְכוֹנִית","🚗"],["הַיַּלְדָּה רוֹכֶבֶת עַל אוֹפַנַּיִם","🚲"],["הַדְּבוֹרָה עָפָה לַפֶּרַח","🐝"],["הַפִּיל גָּדוֹל מְאֹד","🐘"],["הָאַרְנָב אוֹכֵל גֶּזֶר","🥕"],["הַקּוֹף אוֹכֵל בָּנָנָה","🍌"],["הַבֻּבָּה יוֹשֶׁבֶת עַל הַכִּסֵּא","🧸"],["הַמּוֹרָה כּוֹתֶבֶת עַל הַלּוּחַ","🧑‍🏫"],["הַיֶּלֶד לוֹבֵשׁ כּוֹבַע","🎩"],["הַסִּירָה שָׁטָה בַּיָּם","⛵"],["הָעֵץ גָּבוֹהַּ וְיָרֹק","🌳"],["הַלְּבָנָה זוֹרַחַת בַּלַּיְלָה","🌙"],["הַכּוֹכָב מְנַצְנֵץ בַּשָּׁמַיִם","⭐"],["הַיֶּלֶד מְנַגֵּן בְּגִיטָרָה","🎸"],["הַיַּלְדָּה שָׁרָה שִׁיר","🎵"],["הַדּוּבִּי יָשֵׁן בַּמִּטָּה","🐻"]];
+let session=[],pool=[],cur=null,attempts=0;
+function shuffle(a){return a.sort(()=>Math.random()-.5)}
+function start(){session=[];pool=shuffle([...Q]).slice(0,10);renderHist();next()}
+function next(){attempts=0;if(session.length>=10)return finish();cur=pool[session.length];
+ document.getElementById('progress').textContent='משפט '+(session.length+1)+' מתוך 10 · נכון: '+session.filter(x=>x.ok).length;
+ let opts=shuffle([cur[1],...shuffle(Q.filter(q=>q[1]!==cur[1])).slice(0,3).map(q=>q[1])]);
+ document.getElementById('game').innerHTML='<div class="sentence">'+cur[0]+'</div><div class="opts">'+opts.map(o=>'<button class="opt" data-v="'+o+'" onclick="choose(this)">'+o+'</button>').join('')+'</div>';
+ document.getElementById('msg').textContent='';}
+function choose(b){attempts++;let ok=b.dataset.v===cur[1];
+ if(attempts===1){session.push({s:cur[0],ok});renderHist()}
+ if(ok){b.classList.add('good');document.getElementById('msg').textContent='✅ נכון מאוד!';document.querySelectorAll('.opt').forEach(x=>x.disabled=true);setTimeout(next,900)}
+ else{b.classList.add('wrong');b.disabled=true;document.getElementById('msg').textContent='נסו שוב, קראו את המשפט לאט'}}
+function renderHist(){document.getElementById('history').innerHTML=session.map((x,i)=>'<div class="hist '+(x.ok?'ok':'bad')+'">'+(i+1)+'. '+x.s+' '+(x.ok?'✅':'❌')+'</div>').join('')}
+function finish(){let ok=session.filter(x=>x.ok).length,win=ok>7;
+ document.getElementById('progress').textContent='סיימת: '+ok+' מתוך 10 נכון';
+ document.getElementById('game').innerHTML='<div class="sentence">'+(win?'🏆 ניצחת!':'💪 לא הפעם')+'</div><p style="text-align:center;font-size:22px">'+(win?'כל הכבוד! קראת נכון '+ok+' מתוך 10 משפטים':'קראת נכון '+ok+' מתוך 10. צריך יותר מ־7 כדי לנצח.')+'</p><button class="btn" onclick="start()">🔁 להתחיל מחדש</button>';
+ document.getElementById('msg').textContent='';}
+start();
+</script></html>
