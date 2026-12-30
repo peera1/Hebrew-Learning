@@ -6,16 +6,16 @@ const LEVELS=[
 {name:'שָׁלָב 1 – מִלִּים קְצָרוֹת',desc:'מילים של שתיים או שלוש אותיות',words:[['דָּג','🐟'],['סַל','🧺'],['כַּד','🏺'],['צָב','🐢'],['כַּף','🥄'],['בַּיִת','🏠'],['סֵפֶר','📖'],['פֶּרַח','🌸'],['שֶׁמֶשׁ','☀️'],['לֶחֶם','🍞']]},
 {name:'שָׁלָב 2 – מִלִּים אֲרֻכּוֹת',desc:'מילים ארוכות, קוראים לאט',words:[['מָרָק','🍲'],['חָסָה','🥬'],['נָחָשׁ','🐍'],['כֶּלֶב','🐶'],['חָתוּל','🐱'],['תַּפּוּחַ','🍎'],['בָּנָנָה','🍌'],['מְכוֹנִית','🚗'],['פַּרְפַּר','🦋'],['גִּירָפָה','🦒']]},
 {name:'שָׁלָב 3 – מִלִּים עִם שְׁוָא',desc:'מילים עם שווא בהתחלה',words:[['אַרְנָב','🐰'],['עַכְבָּר','🐭'],['נְמָלָה','🐜'],['בְּרָכָה','🙏'],['שְׁעוֹן','⏰'],['דְּבוֹרָה','🐝'],['סְפִינָה','🚢'],['צְפַרְדֵּעַ','🐸'],['מְלָפְפוֹן','🥒'],['תְּמוּנָה','🖼️']]}];
-let level=0,round=0,score=0,anim=null,fishes=[];
+let level=0,round=0,score=0,report=[],anim=null,fishes=[];
 levels.innerHTML=LEVELS.map((l,i)=>`<button class="level" onclick="start(${i})"><b>${l.name}</b><br>${l.desc}<br>☆☆☆</button>`).join('');
 function shuffle(a){return a.sort(()=>Math.random()-.5)}
 function toMenu(){cancelAnimationFrame(anim);game.hidden=true;menu.hidden=false}
-function start(i){level=i;round=0;score=0;menu.hidden=true;game.hidden=false;next()}
-function next(){if(round>=8){fb.textContent='🎉 כֹּל הַכָּבוֹד! סיימתם את השלב!';pond.innerHTML='';return}
-dots.textContent='●'.repeat(round)+'○'.repeat(8-round);fb.textContent='';
-let pool=LEVELS[level].words,target=pool[round%pool.length],opts=shuffle([target,...shuffle(pool.filter(w=>w!==target)).slice(0,2)]);
+function start(i){level=i;round=0;score=0;report=[];menu.hidden=true;game.hidden=false;next()}
+function next(){if(round>=10){pond.innerHTML='';fb.innerHTML='🎉 סיימתם 10 התאמות נכונות!<br><div style="font-size:20px;text-align:right">'+report.map((r,i)=>(i+1)+'. '+r.pic+' '+r.word+(r.mistakes?' · טעויות: '+r.mistakes.join(', '):' · בלי טעויות ✅')).join('<br>')+'</div>';celebrate();return}
+dots.textContent='●'.repeat(round)+'○'.repeat(10-round);fb.textContent='';
+let pool=LEVELS[level].words,target=pool[round%pool.length],mistakes=[],opts=shuffle([target,...shuffle(pool.filter(w=>w!==target)).slice(0,2)]);
 pic.textContent=target[1];pond.innerHTML='';fishes=[];
-opts.forEach((w,i)=>{let b=document.createElement('button');b.className='fish';b.innerHTML='<span>'+w[0]+'</span>';b.style.background=['#c084fc','#fb923c','#f472b6'][i];b.style.top=(25+i*110)+'px';let x=i%2?520:20,dir=i%2?-1:1;b.onclick=()=>{if(w===target){score++;round++;fb.textContent='🎉 כֹּל הַכָּבוֹד! 🎊';celebrate();setTimeout(next,1600)}else{b.disabled=true;fb.textContent='נַסּוּ שׁוּב 🙂'}};pond.appendChild(b);fishes.push({b,x,dir})});
+opts.forEach((w,i)=>{let b=document.createElement('button');b.className='fish';b.innerHTML='<span>'+w[0]+'</span>';b.style.background=['#c084fc','#fb923c','#f472b6'][i];b.style.top=(25+i*110)+'px';let x=i%2?520:20,dir=i%2?-1:1;b.onclick=()=>{if(w===target){score++;report.push({word:target[0],pic:target[1],mistakes});round++;fb.textContent='🎉 כֹּל הַכָּבוֹד! 🎊';celebrate();setTimeout(next,1600)}else{mistakes.push(w[0]);b.disabled=true;fb.textContent='נַסּוּ שׁוּב 🙂'}};pond.appendChild(b);fishes.push({b,x,dir})});
 cancelAnimationFrame(anim);let last=performance.now();function step(t){let dt=(t-last)/16;last=t;fishes.forEach(f=>{f.x+=f.dir*0.55*dt;if(f.x>620)f.x=-180;if(f.x<-180)f.x=620;f.b.style.left=f.x+'px';f.b.style.transform=f.dir<0?'scaleX(-1)':'none';f.b.firstChild.style.display='inline-block';f.b.firstChild.style.transform=f.dir<0?'scaleX(-1)':'none'});anim=requestAnimationFrame(step)}anim=requestAnimationFrame(step)}
 
 function celebrate(){for(let i=0;i<60;i++){let c=document.createElement('div');c.textContent=['🎉','⭐','🎊','🐟'][i%4];c.style.cssText='position:fixed;top:-40px;font-size:28px;z-index:99;pointer-events:none;left:'+Math.random()*100+'vw;transition:all 1.4s ease-in';document.body.appendChild(c);requestAnimationFrame(()=>{c.style.top='110vh';c.style.transform='rotate(360deg)'});setTimeout(()=>c.remove(),1500)}}
